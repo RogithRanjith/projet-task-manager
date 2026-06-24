@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── AUTH ─────────────────────────────────────────────────────────────── -->
+<div id="auth-screen" class="screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <h1>Task Manager</h1>
+    <p class="auth-sub">Gérez vos tâches simplement.</p>
+
+    <div class="tab-row">
+      <button class="tab active" data-tab="login">Connexion</button>
+      <button class="tab" data-tab="register">Inscription</button>
+    </div>
+
+    <form id="auth-form">
+      <div class="field">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" type="text" placeholder="ex: jean_dupont" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <p id="auth-error" class="error-msg hidden"></p>
+      <button type="submit" class="btn-primary full" id="auth-submit">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── APP ──────────────────────────────────────────────────────────────── -->
+<div id="app-screen" class="screen hidden">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Task Manager
+    </div>
+    <div class="nav-right">
+      <span id="nav-username" class="nav-user"></span>
+      <button class="btn-ghost" id="logout-btn">Déconnexion</button>
+    </div>
+  </nav>
+
+  <!-- Contenu principal -->
+  <main>
+
+    <!-- Barre d'outils -->
+    <div class="toolbar">
+      <div class="filters">
+        <select id="filter-status">
+          <option value="">Tous les statuts</option>
+          <option value="todo">À faire</option>
+          <option value="in_progress">En cours</option>
+          <option value="done">Terminé</option>
+        </select>
+        <select id="filter-priority">
+          <option value="">Toutes priorités</option>
+          <option value="high">Haute</option>
+          <option value="medium">Moyenne</option>
+          <option value="low">Basse</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="new-task-btn">+ Nouvelle tâche</button>
+    </div>
+
+    <!-- Stats rapides -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-todo">0</span>
+        <span class="stat-label">À faire</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-inprogress">0</span>
+        <span class="stat-label">En cours</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-done">0</span>
+        <span class="stat-label">Terminées</span>
+      </div>
+    </div>
+
+    <!-- Liste des tâches -->
+    <div id="tasks-container">
+      <p id="empty-msg" class="empty-msg hidden">Aucune tâche pour le moment. Créez-en une !</p>
+      <div id="tasks-list"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── MODAL TÂCHE ───────────────────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Nouvelle tâche</h2>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="task-form">
+      <input type="hidden" id="task-id">
+      <div class="field">
+        <label for="task-title">Titre <span class="required">*</span></label>
+        <input id="task-title" type="text" placeholder="Ex: Créer le README" required>
+      </div>
+      <div class="field">
+        <label for="task-desc">Description</label>
+        <textarea id="task-desc" rows="3" placeholder="Détails optionnels..."></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="task-status">Statut</label>
+          <select id="task-status">
+            <option value="todo">À faire</option>
+            <option value="in_progress">En cours</option>
+            <option value="done">Terminé</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="task-priority">Priorité</label>
+          <select id="task-priority">
+            <option value="medium">Moyenne</option>
+            <option value="high">Haute</option>
+            <option value="low">Basse</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="task-due">Date d'échéance</label>
+        <input id="task-due" type="date">
+      </div>
+      <p id="task-error" class="error-msg hidden"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modal-cancel">Annuler</button>
+        <button type="submit" class="btn-primary" id="task-submit">Créer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
