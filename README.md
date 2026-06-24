@@ -81,4 +81,4 @@ Toutes les routes `/tasks` nécessitent un header `Authorization: Bearer <token>
 
 ## Auteur
 
-Prénom Nom — [github.com/prenomnom](https://github.com/prenomnom)
+Rogith Ranjith — [github.com/RogithRanjith](https://github.com/RogithRanjith)
